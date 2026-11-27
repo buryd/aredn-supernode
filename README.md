@@ -102,7 +102,16 @@ For Montgomery that server is `KK4IB-HAPAC2--AL-Main-MGM`. A station that cannot
 
 `KC4JIR` is on the Ohio island of about 116 nodes. The supernodes on that mesh are `NC8Q-OH-SUPERNODE`, `N3FUD-HBGPA-SN`, `KN9U-VA-Supernode`, and `W3VC-pittsburgh-supernode`. `W4KIB-ATL-SUPERNODE` is a different island, two local stations in the Atlanta area, and `KC4JIR` is not a neighbor of it.
 
-Replace the tunnel from `KC4JIR` to `nc8q` with a tunnel to an ordinary node on the Atlanta island, `W4KIB-01-hap-GWNT-GA` or `KE4QCM-1-hap-dklb-ga`. Do not tunnel to the supernode itself. Taking the Ohio tunnel down in the same change drops the shared table from about 116 nodes to about 22. Montgomery follows because it reaches the supernode through `KC4JIR`. Leaving both tunnels up joins the islands and the table grows.
+Replace the Ohio tunnels with one tunnel to an ordinary node on the Atlanta island, `W4KIB-01-hap-GWNT-GA` or `KE4QCM-1-hap-dklb-ga`. Do not tunnel to the supernode itself. Montgomery follows because it reaches the supernode through `KC4JIR`. The shared table drops from about 116 nodes to about 22.
+
+Drop Ohio before the Atlanta tunnel is enabled. While both are up, Middle Georgia bridges the two islands and the Ohio table lands on `W4KIB`'s two local stations. A higher tunnel weight does not prevent that. The link still exchanges routes.
+
+1. Have the Atlanta tunnel configured and leave it disabled.
+2. Remove both Ohio tunnels. `KC4JIR-HAPAC2-WRGA` connects to `nc8q-r2h1`, and `KC4JIR-HAC2-2-WRGA` connects to `nc8q-hap-ac3`. One leftover tunnel keeps the merge.
+3. Enable the single Atlanta tunnel.
+4. Open Mesh Status. The count should be about 22, and Cloud Mesh should open `W4KIB`. A count still near 116 means an Ohio tunnel is still up.
+
+Warner Robins and Montgomery stay connected during the gap. `KK4IB` tunnels to `KC4JIR`, not to Ohio. What drops for those minutes is Cloud Mesh. `AF4H` has its own tunnel to `nc8q`. Leaving that tunnel up does not pin `KC4JIR` to Ohio, and it does not move Carroll County onto the Atlanta island.
 
 The gain is routing load, not tunnel speed. Nodes use less RAM and less CPU. A file transfer on the Warner Robins to Montgomery tunnel stays limited by the two Internet connections. Warner Robins is about 160 km from `W4KIB` and about 790 km from the Ohio supernode, so the hop to the gateway may be a few milliseconds shorter.
 
