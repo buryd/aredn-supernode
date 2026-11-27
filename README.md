@@ -22,7 +22,7 @@ A second supernode on an island that already has one is a backup gateway, not a 
 
 State lines, the Cloud Mesh button, and a wish to reach another mesh are not reasons to host one.
 
-On 26 Nov 2026 the map had 107 supernodes and 2,445 nodes. The median node was 25 km from its supernode. Montgomery's own radios were about 11 nodes, already reaching `NC8Q-OH-SUPERNODE` through a tunnel from `KK4IB` to `KC4JIR` in west Georgia. Alabama does not need its own supernode yet.
+On 26 Nov 2026 the map had 107 supernodes and 2,445 nodes. The median node was 25 km from its supernode. Montgomery's own radios were about 11 nodes. They reach `NC8Q-OH-SUPERNODE` because `KK4IB` tunnels to `KC4JIR` in Warner Robins, and `KC4JIR` tunnels to `nc8q`. Alabama does not need its own supernode yet.
 
 ## Requirements
 
@@ -88,11 +88,23 @@ Traffic between two nodes on the same island stays on the island. Traffic for an
 
 Before tunneling a station into Montgomery, check whether it already has a supernode path. Search the node name on the [AREDN world map](https://worldmap.arednmesh.org/). If it is listed, or if its Cloud Mesh button opens a supernode, leave it on that island.
 
+A name on a supernode's mesh page is the Cloud Mesh view. Supernodes list nodes from every island they can reach. Seeing your node there means it has a path to some supernode. It does not mean a direct link to that supernode, and it does not mean you are on that supernode's local island. A direct path shows that supernode, or a node cabled to it, as a neighbor with a device-to-device, radio, or tunnel icon.
+
 ## Where Montgomery stations tunnel
 
 Standard nodes tunnel to the tunnel server on the island they are joining. They do not tunnel to a supernode.
 
-For Montgomery that server is `KK4IB-HAPAC2--AL-Main-MGM`. `KK4IB` already holds the outbound tunnel toward the Georgia mesh. A station that cannot make a radio link gets one tunnel there.
+For Montgomery that server is `KK4IB-HAPAC2--AL-Main-MGM`. A station that cannot make a radio link gets one tunnel there.
+
+## Which supernode island
+
+`KC4JIR`, `WB4EEL`, and `KK4ZFT` are in Middle Georgia. `KC4JIR` and `WB4EEL` are in Warner Robins. `KK4ZFT` is in Kathleen. `AF4H-Hamshack` is a separate station in Carroll County, west of Atlanta. `AF4H-AREDN-SIMBA3` is a virtual machine pinned in downtown Atlanta.
+
+`KC4JIR` is on the Ohio island of about 116 nodes. The supernodes on that mesh are `NC8Q-OH-SUPERNODE`, `N3FUD-HBGPA-SN`, `KN9U-VA-Supernode`, and `W3VC-pittsburgh-supernode`. `W4KIB-ATL-SUPERNODE` is a different island, two local stations in the Atlanta area, and `KC4JIR` is not a neighbor of it.
+
+Replace the tunnel from `KC4JIR` to `nc8q` with a tunnel to an ordinary node on the Atlanta island, `W4KIB-01-hap-GWNT-GA` or `KE4QCM-1-hap-dklb-ga`. Do not tunnel to the supernode itself. Taking the Ohio tunnel down in the same change drops the shared table from about 116 nodes to about 22. Montgomery follows because it reaches the supernode through `KC4JIR`. Leaving both tunnels up joins the islands and the table grows.
+
+The gain is routing load, not tunnel speed. Nodes use less RAM and less CPU. A file transfer on the Warner Robins to Montgomery tunnel stays limited by the two Internet connections. Warner Robins is about 160 km from `W4KIB` and about 790 km from the Ohio supernode, so the hop to the gateway may be a few milliseconds shorter.
 
 ## Robust and resilient
 
@@ -105,13 +117,13 @@ Most Montgomery paths have no line of sight, so the tunnels are the mesh. Make e
 - Put a UPS on the server.
 - Leave Link Quality Manager on. A radio path that does exist should hold about 15 dB signal-to-noise or better.
 - Cable radios that share a house.
-- Do not tunnel the island into a second supernode island. Montgomery already shares a routing domain of about 116 nodes.
+- Do not add a second supernode island beside the one you are already on. That merges the routing tables.
 
 Make the island resilient to one house or one provider failing:
 
 - Add a second ordinary server, a hAP ac2 or ac3, at another address on a different Internet provider. Give it a UPS.
 - Tunnel the two servers to each other.
 - Give every station a preferred tunnel to `KK4IB` and a higher-weight backup tunnel to the second server.
-- Give the second server one higher-weight tunnel to a different node on the same Georgia mesh. Stations do not tunnel to Georgia themselves.
+- Give the second server one higher-weight tunnel to a different node on the same island. Stations do not tunnel onward themselves.
 
 This survives a single house or a single provider. It does not survive a loss of Internet across the city. Radio between sites is what would add that resilience later.
