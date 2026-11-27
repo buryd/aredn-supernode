@@ -1,0 +1,117 @@
+# AREDN Supernode
+
+Operating notes for an AREDN supernode and for growing a tunnel-based island when radio line of sight is scarce. The Montgomery, Alabama mesh is the worked example. Figures for the live network come from the AREDN world map snapshot taken 26 Nov 2026, 21:08 UTC.
+
+Official setup guide: [Configuring a Supernode](https://docs.arednmesh.org/en/latest/arednHow-toGuides/supernodes.html).
+
+## What a supernode is
+
+A supernode is a dedicated Cloud Mesh gateway. It sits above one local island and exchanges traffic with other supernodes over WireGuard. Local nodes keep their own routing table. They do not learn a route for every node on every other island.
+
+A supernode is not a higher-power radio. Its radios stay off. One LAN port is a device-to-device cable into a single local mesh.
+
+## When another supernode is warranted
+
+Three conditions have to be true together:
+
+1. The smallest radios on the island are failing under the local routing table (free RAM gone, or a load average that stays above about 1.0). On mixed hardware that has shown up around 100 to 140 nodes in one routing domain.
+2. The island cannot already reach a supernode.
+3. The group is large enough to be its own island, and the nearest existing gateway is far. A few distant nodes still tunnel to a neighbor. A few dozen nodes with no nearby island to join are the case for a new gateway.
+
+A second supernode on an island that already has one is a backup gateway, not a new region. Adding one to the same routing domain does not shrink that domain. The island has to be split.
+
+State lines, the Cloud Mesh button, and a wish to reach another mesh are not reasons to host one.
+
+On 26 Nov 2026 the map had 107 supernodes and 2,445 nodes. The median node was 25 km from its supernode. Montgomery's own radios were about 11 nodes, already reaching `NC8Q-OH-SUPERNODE` through a tunnel from `KK4IB` to `KC4JIR` in west Georgia. Alabama does not need its own supernode yet.
+
+## Requirements
+
+Site:
+
+- Unmetered, low-latency Internet. Fiber is preferred. A supernode can move about 1 TB a month.
+- Uptime near 99.999%. Backup power, a second Internet path, and a second path into the local mesh are the target, added as the island grows.
+- A high-bandwidth device-to-device link into one island. If that island has a backbone, attach there.
+
+Hardware: a dedicated Cudy TR3000, OpenWrt One, virtual machine, or MikroTik hAP ac2 or ac3, freshly flashed with the latest nightly build. A hAP ac lite does not have the memory for this role.
+
+The node:
+
+- Name it `CALLSIGN-LOCATION-SUPERNODE`.
+- Radios off.
+- Reserved or static WAN address.
+- No cross-links.
+- No tunnels to ordinary nodes. Peers are other supernodes only.
+- One or two supernode peers. More than three or four adds traffic without helping the island.
+
+After the name, disabled radios, and WAN address are committed and the node has rebooted:
+
+```
+uci -c /etc/config.mesh set aredn.@supernode[0].enable=1
+uci -c /etc/config.mesh commit aredn
+/usr/local/bin/node-setup
+reboot
+```
+
+Confirm with `cat /etc/config/aredn`. The file should contain:
+
+```
+config supernode
+        option enable '1'
+```
+
+Peer tunnels are WireGuard. UDP starts at port 6526. Forward that port, or a small range, to the supernode's WAN address.
+
+44Net (`44.0.0.0/9` and `44.128.0.0/10`) is routed across supernodes unless disabled:
+
+```
+uci -c /etc/config.mesh set aredn.@supernode[0].44net=0
+uci -c /etc/config.mesh commit aredn
+/usr/local/bin/node-setup
+reboot
+```
+
+### Backup Internet and backup mesh
+
+A backup is a second path that stays up when the first fails.
+
+- Internet: a second carrier on a different physical path, such as fiber plus cable, or fiber plus Starlink. The failover router keeps the public address and the UDP forward aimed at the supernode.
+- Local mesh: a second cable into a different node on the same island, or a backbone with two ways to reach the site. A tunnel from the supernode to an ordinary node does not count.
+- Power: a UPS for short outages, and a generator or a battery bank for longer ones.
+
+A home connection and a UPS is a normal way to start.
+
+## How a standard node reaches a supernode
+
+The node joins the mesh that contains the one ordinary node cabled to the supernode. The path can be radio, a device-to-device cable, or a tunnel, and it can be several hops. Cloud Mesh is on by default. The Cloud Mesh button opens the closest supernode that node can reach.
+
+Traffic between two nodes on the same island stays on the island. Traffic for another island goes up through the local supernode, across supernode tunnels, and down through the far supernode.
+
+Before tunneling a station into Montgomery, check whether it already has a supernode path. Search the node name on the [AREDN world map](https://worldmap.arednmesh.org/). If it is listed, or if its Cloud Mesh button opens a supernode, leave it on that island.
+
+## Where Montgomery stations tunnel
+
+Standard nodes tunnel to the tunnel server on the island they are joining. They do not tunnel to a supernode.
+
+For Montgomery that server is `KK4IB-HAPAC2--AL-Main-MGM`. `KK4IB` already holds the outbound tunnel toward the Georgia mesh. A station that cannot make a radio link gets one tunnel there.
+
+## Robust and resilient
+
+Robust means each link stays up. Resilient means the island still works after a link fails.
+
+Most Montgomery paths have no line of sight, so the tunnels are the mesh. Make each one robust:
+
+- Use `KK4IB` as a tunnel server, not as a camera, phone, or chat host.
+- Run Ethernet from the server to its router. Reserve a fixed address and a permanent UDP forward.
+- Put a UPS on the server.
+- Leave Link Quality Manager on. A radio path that does exist should hold about 15 dB signal-to-noise or better.
+- Cable radios that share a house.
+- Do not tunnel the island into a second supernode island. Montgomery already shares a routing domain of about 116 nodes.
+
+Make the island resilient to one house or one provider failing:
+
+- Add a second ordinary server, a hAP ac2 or ac3, at another address on a different Internet provider. Give it a UPS.
+- Tunnel the two servers to each other.
+- Give every station a preferred tunnel to `KK4IB` and a higher-weight backup tunnel to the second server.
+- Give the second server one higher-weight tunnel to a different node on the same Georgia mesh. Stations do not tunnel to Georgia themselves.
+
+This survives a single house or a single provider. It does not survive a loss of Internet across the city. Radio between sites is what would add that resilience later.
