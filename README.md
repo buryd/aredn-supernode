@@ -2,73 +2,113 @@
 
 Operating notes for an AREDN supernode and for growing a tunnel-based island when radio line of sight is scarce. The Montgomery, Alabama mesh is the worked example.
 
-| Item | Value |
-| --- | --- |
-| Map snapshot | 28 Nov 2026, 12:05 UTC, [AREDN world map](https://worldmap.arednmesh.org/) |
-| Earlier check still cited below | 26 Nov 2026, 21:08 UTC, for `KC4JIR-HAC2-2-WRGA` |
-| Official setup guide | [Configuring a Supernode](https://docs.arednmesh.org/en/latest/arednHow-toGuides/supernodes.html) |
+<table>
+  <thead>
+    <tr><th>Item</th><th>Value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Map snapshot</td><td>28 Nov 2026, 12:05 UTC, <a href="https://worldmap.arednmesh.org/">AREDN world map</a></td></tr>
+    <tr><td>Earlier check still cited below</td><td>26 Nov 2026, 21:08 UTC, for <code>KC4JIR-HAC2-2-WRGA</code></td></tr>
+    <tr><td>Official setup guide</td><td><a href="https://docs.arednmesh.org/en/latest/arednHow-toGuides/supernodes.html">Configuring a Supernode</a></td></tr>
+  </tbody>
+</table>
 
 ## What a supernode is
 
-| Property | Value |
-| --- | --- |
-| Role | Dedicated Cloud Mesh gateway for one local island |
-| Peering | WireGuard to other supernodes only |
-| Radios | Off |
-| Local attachment | One device-to-device cable into one local mesh |
-| Local routing table | Stays on the island. Local nodes do not learn every node on every other island |
+<table>
+  <thead>
+    <tr><th>Property</th><th>Value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Role</td><td>Dedicated Cloud Mesh gateway for one local island</td></tr>
+    <tr><td>Peering</td><td>WireGuard to other supernodes only</td></tr>
+    <tr><td>Radios</td><td>Off</td></tr>
+    <tr><td>Local attachment</td><td>One device-to-device cable into one local mesh</td></tr>
+    <tr><td>Local routing table</td><td>Stays on the island. Local nodes do not learn every node on every other island</td></tr>
+  </tbody>
+</table>
 
 ## When another supernode is warranted
 
 All three rows have to be true together.
 
-| # | Condition |
-| --- | --- |
-| 1 | The smallest radios are failing under the local table. Free RAM is gone, or the 15-minute load average stays above about 1.0. On mixed hardware that has shown up around 100 to 140 nodes in one routing domain. |
-| 2 | The island cannot already reach a supernode. |
-| 3 | The group is large enough to be its own island, and the nearest existing gateway is far. A few distant nodes still tunnel to a neighbor. A few dozen nodes with no nearby island to join are the case for a new gateway. |
+<table>
+  <thead>
+    <tr><th>#</th><th>Condition</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>The smallest radios are failing under the local table. Free RAM is gone, or the 15-minute load average stays above about 1.0. On mixed hardware that has shown up around 100 to 140 nodes in one routing domain.</td></tr>
+    <tr><td>2</td><td>The island cannot already reach a supernode.</td></tr>
+    <tr><td>3</td><td>The group is large enough to be its own island, and the nearest existing gateway is far. A few distant nodes still tunnel to a neighbor. A few dozen nodes with no nearby island to join are the case for a new gateway.</td></tr>
+  </tbody>
+</table>
 
-| Situation | What it means |
-| --- | --- |
-| A second supernode on an island that already has one | A backup gateway. It does not shrink that routing domain. The island has to be split. |
-| A state line, the Cloud Mesh button, or a wish to reach another mesh | Not a reason to host one. |
+<table>
+  <thead>
+    <tr><th>Situation</th><th>What it means</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A second supernode on an island that already has one</td><td>A backup gateway. It does not shrink that routing domain. The island has to be split.</td></tr>
+    <tr><td>A state line, the Cloud Mesh button, or a wish to reach another mesh</td><td>Not a reason to host one.</td></tr>
+  </tbody>
+</table>
 
-| Measure on 28 Nov 2026 | Value |
-| --- | --- |
-| Supernodes | 106 |
-| Nodes | 2,430 |
-| Routing islands | 90 |
-| Median distance to the nearest supernode | 21 km |
-| Nodes more than 400 km from any supernode | 16 |
-| Supernodes with no local node | 24. A station cannot tunnel to those. |
-| Montgomery's supernode today | `NC8Q-OH-SUPERNODE`, through `KK4IB` to `KC4JIR` to `nc8q` |
-| Alabama supernode | Not warranted. See [Where a new supernode should go](#where-a-new-supernode-should-go). |
+<table>
+  <thead>
+    <tr><th>Measure on 28 Nov 2026</th><th>Value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Supernodes</td><td>106</td></tr>
+    <tr><td>Nodes</td><td>2,430</td></tr>
+    <tr><td>Routing islands</td><td>90</td></tr>
+    <tr><td>Median distance to the nearest supernode</td><td>21 km</td></tr>
+    <tr><td>Nodes more than 400 km from any supernode</td><td>16</td></tr>
+    <tr><td>Supernodes with no local node</td><td>24. A station cannot tunnel to those.</td></tr>
+    <tr><td>Montgomery's supernode today</td><td><code>NC8Q-OH-SUPERNODE</code>, through <code>KK4IB</code> to <code>KC4JIR</code> to <code>nc8q</code></td></tr>
+    <tr><td>Alabama supernode</td><td>Not warranted. See <a href="#where-a-new-supernode-should-go">Where a new supernode should go</a>.</td></tr>
+  </tbody>
+</table>
 
 ## Requirements
 
-| Site item | Target |
-| --- | --- |
-| Internet | Unmetered and low latency. Fiber is preferred. About 1 TB a month. |
-| Uptime | Near 99.999%. Add backup power, a second Internet path, and a second path into the local mesh as the island grows. |
-| Local mesh | A high-bandwidth device-to-device link into one island. Attach to the backbone when that island has one. |
-| Acceptable start | A home connection and a UPS. |
+<table>
+  <thead>
+    <tr><th>Site item</th><th>Target</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Internet</td><td>Unmetered and low latency. Fiber is preferred. About 1 TB a month.</td></tr>
+    <tr><td>Uptime</td><td>Near 99.999%. Add backup power, a second Internet path, and a second path into the local mesh as the island grows.</td></tr>
+    <tr><td>Local mesh</td><td>A high-bandwidth device-to-device link into one island. Attach to the backbone when that island has one.</td></tr>
+    <tr><td>Acceptable start</td><td>A home connection and a UPS.</td></tr>
+  </tbody>
+</table>
 
-| Hardware | Use |
-| --- | --- |
-| Cudy TR3000, OpenWrt One, a virtual machine, MikroTik hAP ac2, MikroTik hAP ac3 | Yes. Dedicated box, latest nightly build. |
-| hAP ac lite | No. Not enough memory. |
+<table>
+  <thead>
+    <tr><th>Hardware</th><th>Use</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cudy TR3000, OpenWrt One, a virtual machine, MikroTik hAP ac2, MikroTik hAP ac3</td><td>Yes. Dedicated box, latest nightly build.</td></tr>
+    <tr><td>hAP ac lite</td><td>No. Not enough memory.</td></tr>
+  </tbody>
+</table>
 
-| Node setting | Value |
-| --- | --- |
-| Name | `CALLSIGN-LOCATION-SUPERNODE` |
-| Radios | Off |
-| WAN address | Reserved or static |
-| Cross-links | None |
-| Tunnels to ordinary nodes | None |
-| Supernode peers | One or two. More than three or four adds traffic without helping the island. |
-| Peer protocol | WireGuard |
-| Peer UDP | Starts at 6526. Forward that port, or a small range, to the supernode WAN address. |
-| 44Net | `44.0.0.0/9` and `44.128.0.0/10` are routed unless disabled |
+<table>
+  <thead>
+    <tr><th>Node setting</th><th>Value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Name</td><td><code>CALLSIGN-LOCATION-SUPERNODE</code></td></tr>
+    <tr><td>Radios</td><td>Off</td></tr>
+    <tr><td>WAN address</td><td>Reserved or static</td></tr>
+    <tr><td>Cross-links</td><td>None</td></tr>
+    <tr><td>Tunnels to ordinary nodes</td><td>None</td></tr>
+    <tr><td>Supernode peers</td><td>One or two. More than three or four adds traffic without helping the island.</td></tr>
+    <tr><td>Peer protocol</td><td>WireGuard</td></tr>
+    <tr><td>Peer UDP</td><td>Starts at 6526. Forward that port, or a small range, to the supernode WAN address.</td></tr>
+    <tr><td>44Net</td><td><code>44.0.0.0/9</code> and <code>44.128.0.0/10</code> are routed unless disabled</td></tr>
+  </tbody>
+</table>
 
 Enable the supernode after the name, disabled radios, and WAN address are committed and the node has rebooted:
 
@@ -79,9 +119,14 @@ uci -c /etc/config.mesh commit aredn
 reboot
 ```
 
-| Check | Expected |
-| --- | --- |
-| `cat /etc/config/aredn` | A `config supernode` block with `option enable '1'` |
+<table>
+  <thead>
+    <tr><th>Check</th><th>Expected</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>cat /etc/config/aredn</code></td><td>A <code>config supernode</code> block with <code>option enable '1'</code></td></tr>
+  </tbody>
+</table>
 
 Disable 44Net only when that routing should stop:
 
@@ -96,199 +141,314 @@ reboot
 
 A backup is a second path that stays up when the first fails.
 
-| Path | What counts | What does not count |
-| --- | --- | --- |
-| Internet | A second carrier on a different physical path, such as fiber plus cable, or fiber plus Starlink. The failover router keeps the public address and the UDP forward aimed at the supernode. | A second address on the same modem. |
-| Local mesh | A second cable into a different node on the same island, or a backbone with two ways to reach the site. | A tunnel from the supernode to an ordinary node. |
-| Power | A UPS for short outages. A generator or a battery bank for longer ones. | The utility feed alone. |
+<table>
+  <thead>
+    <tr><th>Path</th><th>What counts</th><th>What does not count</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Internet</td><td>A second carrier on a different physical path, such as fiber plus cable, or fiber plus Starlink. The failover router keeps the public address and the UDP forward aimed at the supernode.</td><td>A second address on the same modem.</td></tr>
+    <tr><td>Local mesh</td><td>A second cable into a different node on the same island, or a backbone with two ways to reach the site.</td><td>A tunnel from the supernode to an ordinary node.</td></tr>
+    <tr><td>Power</td><td>A UPS for short outages. A generator or a battery bank for longer ones.</td><td>The utility feed alone.</td></tr>
+  </tbody>
+</table>
 
 ## How a standard node reaches a supernode
 
-| Question | Answer |
-| --- | --- |
-| Where the path starts | The one ordinary node cabled to the supernode |
-| How the path is built | Radio, a device-to-device cable, or a tunnel, and it can be several hops |
-| Cloud Mesh button | On by default. It opens the closest supernode that node can reach. |
-| Same-island traffic | Stays on the island |
-| Other-island traffic | Up through the local supernode, across supernode tunnels, down through the far supernode |
-| Before tunneling a station into Montgomery | Search the node on the [AREDN world map](https://worldmap.arednmesh.org/). If it is listed, or if its Cloud Mesh button opens a supernode, leave it on that island. |
+<table>
+  <thead>
+    <tr><th>Question</th><th>Answer</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Where the path starts</td><td>The one ordinary node cabled to the supernode</td></tr>
+    <tr><td>How the path is built</td><td>Radio, a device-to-device cable, or a tunnel, and it can be several hops</td></tr>
+    <tr><td>Cloud Mesh button</td><td>On by default. It opens the closest supernode that node can reach.</td></tr>
+    <tr><td>Same-island traffic</td><td>Stays on the island</td></tr>
+    <tr><td>Other-island traffic</td><td>Up through the local supernode, across supernode tunnels, down through the far supernode</td></tr>
+    <tr><td>Before tunneling a station into Montgomery</td><td>Search the node on the <a href="https://worldmap.arednmesh.org/">AREDN world map</a>. If it is listed, or if its Cloud Mesh button opens a supernode, leave it on that island.</td></tr>
+  </tbody>
+</table>
 
-| What you see | What it means |
-| --- | --- |
-| The node name on a supernode mesh page | Cloud Mesh view. Supernodes list nodes from every island they can reach. The node has a path to some supernode. |
-| The supernode, or the node cabled to it, as a neighbor with a device-to-device, radio, or tunnel icon | A direct path to that supernode |
-| A name on the page and no such neighbor | Not a direct link, and not that supernode's local island |
+<table>
+  <thead>
+    <tr><th>What you see</th><th>What it means</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>The node name on a supernode mesh page</td><td>Cloud Mesh view. Supernodes list nodes from every island they can reach. The node has a path to some supernode.</td></tr>
+    <tr><td>The supernode, or the node cabled to it, as a neighbor with a device-to-device, radio, or tunnel icon</td><td>A direct path to that supernode</td></tr>
+    <tr><td>A name on the page and no such neighbor</td><td>Not a direct link, and not that supernode's local island</td></tr>
+  </tbody>
+</table>
 
 ## Where Montgomery stations tunnel
 
-| Role | Node |
-| --- | --- |
-| Tunnel server for Montgomery stations | `KK4IB-HAPAC2--AL-Main-MGM` |
-| Where a station with no radio link tunnels | One tunnel to that server |
-| Where a station does not tunnel | A supernode |
+<table>
+  <thead>
+    <tr><th>Role</th><th>Node</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Tunnel server for Montgomery stations</td><td><code>KK4IB-HAPAC2--AL-Main-MGM</code></td></tr>
+    <tr><td>Where a station with no radio link tunnels</td><td>One tunnel to that server</td></tr>
+    <tr><td>Where a station does not tunnel</td><td>A supernode</td></tr>
+  </tbody>
+</table>
 
 ## Which supernode island
 
-| Station | Place |
-| --- | --- |
-| `KC4JIR` | Warner Robins, Middle Georgia |
-| `WB4EEL` | Warner Robins, Middle Georgia |
-| `KK4ZFT` | Kathleen, Middle Georgia |
-| `AF4H-Hamshack` | Carroll County, west of Atlanta. Separate from the Warner Robins group. |
-| `AF4H-AREDN-SIMBA3` | Virtual machine pinned in downtown Atlanta |
+<table>
+  <thead>
+    <tr><th>Station</th><th>Place</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>KC4JIR</code></td><td>Warner Robins, Middle Georgia</td></tr>
+    <tr><td><code>WB4EEL</code></td><td>Warner Robins, Middle Georgia</td></tr>
+    <tr><td><code>KK4ZFT</code></td><td>Kathleen, Middle Georgia</td></tr>
+    <tr><td><code>AF4H-Hamshack</code></td><td>Carroll County, west of Atlanta. Separate from the Warner Robins group.</td></tr>
+    <tr><td><code>AF4H-AREDN-SIMBA3</code></td><td>Virtual machine pinned in downtown Atlanta</td></tr>
+  </tbody>
+</table>
 
-| Island | Nodes | Supernodes and landing nodes | Montgomery relation |
-| --- | --- | --- | --- |
-| Ohio | about 120 | `NC8Q-OH-SUPERNODE`, `N3FUD-HBGPA-SN`, `KN9U-VA-Supernode`, `W3VC-pittsburgh-supernode` | `KC4JIR` is on this island today |
-| Atlanta, `W4KIB` | 3 | Supernode, cabled neighbor `W4KIB-01-hap-GWNT-GA`, and `KE4QCM-1-hap-dklb-ga` one tunnel hop farther | `KC4JIR` is not a neighbor |
-| `KN6PLV-supernode-atl` | transit | No local node | Closer on the map. A station cannot tunnel to it. |
+<table>
+  <thead>
+    <tr><th>Island</th><th>Nodes</th><th>Supernodes and landing nodes</th><th>Montgomery relation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Ohio</td><td>about 120</td><td><code>NC8Q-OH-SUPERNODE</code>, <code>N3FUD-HBGPA-SN</code>, <code>KN9U-VA-Supernode</code>, <code>W3VC-pittsburgh-supernode</code></td><td><code>KC4JIR</code> is on this island today</td></tr>
+    <tr><td>Atlanta, <code>W4KIB</code></td><td>3</td><td>Supernode, cabled neighbor <code>W4KIB-01-hap-GWNT-GA</code>, and <code>KE4QCM-1-hap-dklb-ga</code> one tunnel hop farther</td><td><code>KC4JIR</code> is not a neighbor</td></tr>
+    <tr><td><code>KN6PLV-supernode-atl</code></td><td>transit</td><td>No local node</td><td>Closer on the map. A station cannot tunnel to it.</td></tr>
+  </tbody>
+</table>
 
-| Cutover item | Value |
-| --- | --- |
-| Tunnel target | One ordinary node on the Atlanta island. Prefer `W4KIB-01-hap-GWNT-GA`. `KE4QCM-1-hap-dklb-ga` joins the same island and adds a hop. |
-| Do not tunnel to | The supernode itself |
-| How Montgomery follows | `KK4IB` already tunnels to `KC4JIR` |
-| Table before | about 120 |
-| Table after | about 22 |
-| Both tunnels up at once | Middle Georgia bridges the islands and the Ohio table lands on `W4KIB`'s local stations. A higher tunnel weight does not stop that. The link still exchanges routes. |
+<table>
+  <thead>
+    <tr><th>Cutover item</th><th>Value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Tunnel target</td><td>One ordinary node on the Atlanta island. Prefer <code>W4KIB-01-hap-GWNT-GA</code>. <code>KE4QCM-1-hap-dklb-ga</code> joins the same island and adds a hop.</td></tr>
+    <tr><td>Do not tunnel to</td><td>The supernode itself</td></tr>
+    <tr><td>How Montgomery follows</td><td><code>KK4IB</code> already tunnels to <code>KC4JIR</code></td></tr>
+    <tr><td>Table before</td><td>about 120</td></tr>
+    <tr><td>Table after</td><td>about 22</td></tr>
+    <tr><td>Both tunnels up at once</td><td>Middle Georgia bridges the islands and the Ohio table lands on <code>W4KIB</code>'s local stations. A higher tunnel weight does not stop that. The link still exchanges routes.</td></tr>
+  </tbody>
+</table>
 
-| Step | Action | Done when |
-| --- | --- | --- |
-| 1 | Configure the Atlanta tunnel and leave it disabled | The tunnel exists and is off |
-| 2 | Remove `KC4JIR`'s one tunnel to Ohio. The 26 Nov 2026 snapshot also showed `KC4JIR-HAC2-2-WRGA` linked to `nc8q-hap-ac3`. Remove that tunnel too if that device still has it. | No Ohio tunnel remains. One leftover tunnel keeps the merge. |
-| 3 | Enable the single Atlanta tunnel | One Atlanta tunnel is up |
-| 4 | Open Mesh Status | Count about 22, and Cloud Mesh opens `W4KIB`. A count still near 120 means an Ohio tunnel is still up. |
+<table>
+  <thead>
+    <tr><th>Step</th><th>Action</th><th>Done when</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Configure the Atlanta tunnel and leave it disabled</td><td>The tunnel exists and is off</td></tr>
+    <tr><td>2</td><td>Remove <code>KC4JIR</code>'s one tunnel to Ohio. The 26 Nov 2026 snapshot also showed <code>KC4JIR-HAC2-2-WRGA</code> linked to <code>nc8q-hap-ac3</code>. Remove that tunnel too if that device still has it.</td><td>No Ohio tunnel remains. One leftover tunnel keeps the merge.</td></tr>
+    <tr><td>3</td><td>Enable the single Atlanta tunnel</td><td>One Atlanta tunnel is up</td></tr>
+    <tr><td>4</td><td>Open Mesh Status</td><td>Count about 22, and Cloud Mesh opens <code>W4KIB</code>. A count still near 120 means an Ohio tunnel is still up.</td></tr>
+  </tbody>
+</table>
 
-| During the gap | What stays up | What drops |
-| --- | --- | --- |
-| Warner Robins and Montgomery | The `KK4IB` to `KC4JIR` tunnel. That tunnel does not go to Ohio. | Cloud Mesh, for those minutes |
-| `AF4H` tunnel to `nc8q` | Carroll County stays on its own tunnel | Does not pin `KC4JIR` to Ohio, and does not move Carroll County onto Atlanta |
+<table>
+  <thead>
+    <tr><th>During the gap</th><th>What stays up</th><th>What drops</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Warner Robins and Montgomery</td><td>The <code>KK4IB</code> to <code>KC4JIR</code> tunnel. That tunnel does not go to Ohio.</td><td>Cloud Mesh, for those minutes</td></tr>
+    <tr><td><code>AF4H</code> tunnel to <code>nc8q</code></td><td>Carroll County stays on its own tunnel</td><td>Does not pin <code>KC4JIR</code> to Ohio, and does not move Carroll County onto Atlanta</td></tr>
+  </tbody>
+</table>
 
-| From Warner Robins | Distance |
-| --- | --- |
-| `W4KIB` | about 160 km |
-| Ohio supernode | about 790 km |
+<table>
+  <thead>
+    <tr><th>From Warner Robins</th><th>Distance</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>W4KIB</code></td><td>about 160 km</td></tr>
+    <tr><td>Ohio supernode</td><td>about 790 km</td></tr>
+  </tbody>
+</table>
 
-| After the move | Effect |
-| --- | --- |
-| RAM and CPU | Lower, because the shared table drops from about 120 nodes to about 22 |
-| Gateway hop | May be a few milliseconds shorter |
-| Warner Robins to Montgomery file transfer | Unchanged. Limited by the two Internet connections. |
+<table>
+  <thead>
+    <tr><th>After the move</th><th>Effect</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>RAM and CPU</td><td>Lower, because the shared table drops from about 120 nodes to about 22</td></tr>
+    <tr><td>Gateway hop</td><td>May be a few milliseconds shorter</td></tr>
+    <tr><td>Warner Robins to Montgomery file transfer</td><td>Unchanged. Limited by the two Internet connections.</td></tr>
+  </tbody>
+</table>
 
 ## Where a new supernode should go
 
 Survey of the 28 Nov 2026, 12:05 UTC world map. An island is one routing domain: every node still connected after supernode-to-supernode links are ignored. A tunnel between ordinary nodes merges those nodes into the same island.
 
-| Finding | Detail |
-| --- | --- |
-| New supernodes warranted on this map | None |
-| Why the large islands look too big | Ordinary tunnels land on the wrong island |
-| What shrinks the table | Moving that tunnel onto a supernode that already has a local node |
-| What does not shrink the table | Hosting another supernode beside the existing tunnel |
-| Where a station tunnels | The local node cabled to the supernode, not the supernode |
-| Single-core strain | Around 140 nodes in one domain. Past that, split the island. |
-| Distance column below | Kilometers to the nearest supernode that has a local node |
+<table>
+  <thead>
+    <tr><th>Finding</th><th>Detail</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>New supernodes warranted on this map</td><td>None</td></tr>
+    <tr><td>Why the large islands look too big</td><td>Ordinary tunnels land on the wrong island</td></tr>
+    <tr><td>What shrinks the table</td><td>Moving that tunnel onto a supernode that already has a local node</td></tr>
+    <tr><td>What does not shrink the table</td><td>Hosting another supernode beside the existing tunnel</td></tr>
+    <tr><td>Where a station tunnels</td><td>The local node cabled to the supernode, not the supernode</td></tr>
+    <tr><td>Single-core strain</td><td>Around 140 nodes in one domain. Past that, split the island.</td></tr>
+    <tr><td>Distance column below</td><td>Kilometers to the nearest supernode that has a local node</td></tr>
+  </tbody>
+</table>
 
-| Island | Nodes | Supernodes already on it |
-| --- | --- | --- |
-| Willamette | 383 | 3 |
-| Bay Area | 328 | 3 |
-| New England | 153 | 1 |
-| Switzerland | 148 | 2 |
-| Southern California | 143 | 2 |
-| Ohio / PA / VA | 120 | 4 |
-| Oklahoma | 113 | 1 |
-| Vancouver Island | 81 | 1 |
+<table>
+  <thead>
+    <tr><th>Island</th><th>Nodes</th><th>Supernodes already on it</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Willamette</td><td>383</td><td>3</td></tr>
+    <tr><td>Bay Area</td><td>328</td><td>3</td></tr>
+    <tr><td>New England</td><td>153</td><td>1</td></tr>
+    <tr><td>Switzerland</td><td>148</td><td>2</td></tr>
+    <tr><td>Southern California</td><td>143</td><td>2</td></tr>
+    <tr><td>Ohio / PA / VA</td><td>120</td><td>4</td></tr>
+    <tr><td>Oklahoma</td><td>113</td><td>1</td></tr>
+    <tr><td>Vancouver Island</td><td>81</td><td>1</td></tr>
+  </tbody>
+</table>
 
-| Group | Nodes | On this island now | Land on | km |
-| --- | --- | --- | --- | --- |
-| Nashville area | 32 | New Jersey (70) | Chattanooga, `AK4ZX-CHA-SUPERNODE` | 188 |
-| West Tennessee | 7 | New Jersey (70) | Chattanooga, or a new local node at Memphis | 347 |
-| Montgomery and Middle Georgia | 19 | Ohio (120) | Atlanta, `W4KIB-ATL-SUPERNODE` | 186 |
-| Northern Utah, K7RPT | 10 | Willamette (383) | Salt Lake, `KD7ZWV-SLC-SUPERNODE` | 92 |
-| Utah County, KG7QWU | 4 | Hawaii (26) | Utah County, `KK7LLM-UTCO-SUPERNODE` | 28 |
-| North Bay, KJ6DLF | 7 | Arizona (55) | Bay Area, `KN6PLV-Starlink-supernode` | 31 |
-| Lakewood Ranch, Florida | 5 | New England (153) | West Central Florida, `N4SER-WCF-SUPERNODE` | 52 |
-| Inland Southern California | 5 | Hawaii (26) | Southern California, `W6BI-SOCAL-SUPERNODE` | 93 |
-| Western Massachusetts | 4 | Ohio (120) | New England, `AB1OC-NE-SUPERNODE` | 113 |
-| Albuquerque | 3 | Oklahoma (113) | New Mexico, `NM5XD-DAC_ARES-SUPERNODE` | 327 |
-| Houston | 3 | Oklahoma (113) | North Texas, `KE5YZP-NTX-SUPERNODE` | 383 |
-| Scotland | 4 | England and Turkey (51) | Ireland, `EI4FNB-IRL-SUPERNODE` | 382 |
+<table>
+  <thead>
+    <tr><th>Group</th><th>Nodes</th><th>On this island now</th><th>Land on</th><th>km</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Nashville area</td><td>32</td><td>New Jersey (70)</td><td>Chattanooga, <code>AK4ZX-CHA-SUPERNODE</code></td><td>188</td></tr>
+    <tr><td>West Tennessee</td><td>7</td><td>New Jersey (70)</td><td>Chattanooga, or a new local node at Memphis</td><td>347</td></tr>
+    <tr><td>Montgomery and Middle Georgia</td><td>19</td><td>Ohio (120)</td><td>Atlanta, <code>W4KIB-ATL-SUPERNODE</code></td><td>186</td></tr>
+    <tr><td>Northern Utah, K7RPT</td><td>10</td><td>Willamette (383)</td><td>Salt Lake, <code>KD7ZWV-SLC-SUPERNODE</code></td><td>92</td></tr>
+    <tr><td>Utah County, KG7QWU</td><td>4</td><td>Hawaii (26)</td><td>Utah County, <code>KK7LLM-UTCO-SUPERNODE</code></td><td>28</td></tr>
+    <tr><td>North Bay, KJ6DLF</td><td>7</td><td>Arizona (55)</td><td>Bay Area, <code>KN6PLV-Starlink-supernode</code></td><td>31</td></tr>
+    <tr><td>Lakewood Ranch, Florida</td><td>5</td><td>New England (153)</td><td>West Central Florida, <code>N4SER-WCF-SUPERNODE</code></td><td>52</td></tr>
+    <tr><td>Inland Southern California</td><td>5</td><td>Hawaii (26)</td><td>Southern California, <code>W6BI-SOCAL-SUPERNODE</code></td><td>93</td></tr>
+    <tr><td>Western Massachusetts</td><td>4</td><td>Ohio (120)</td><td>New England, <code>AB1OC-NE-SUPERNODE</code></td><td>113</td></tr>
+    <tr><td>Albuquerque</td><td>3</td><td>Oklahoma (113)</td><td>New Mexico, <code>NM5XD-DAC_ARES-SUPERNODE</code></td><td>327</td></tr>
+    <tr><td>Houston</td><td>3</td><td>Oklahoma (113)</td><td>North Texas, <code>KE5YZP-NTX-SUPERNODE</code></td><td>383</td></tr>
+    <tr><td>Scotland</td><td>4</td><td>England and Turkey (51)</td><td>Ireland, <code>EI4FNB-IRL-SUPERNODE</code></td><td>382</td></tr>
+  </tbody>
+</table>
 
-| Place | Fact |
-| --- | --- |
-| Nashville | Joins an island of 27 that already has `AK4ZX` and `KE4IDH` |
-| West Tennessee | About 110 km from `K4SPB-MEMPHIS-SUPERNODE`. That supernode has no local node. Add one cabled local node there, or tunnel to Chattanooga until it exists. |
-| Montgomery to `W4KIB` | about 258 km |
-| Warner Robins to `W4KIB` | about 156 km |
-| Chattanooga | Farther from both Montgomery and Warner Robins than `W4KIB` |
-| Atlanta island after the move | 3 nodes today, about 22 after this group moves |
+<table>
+  <thead>
+    <tr><th>Place</th><th>Fact</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Nashville</td><td>Joins an island of 27 that already has <code>AK4ZX</code> and <code>KE4IDH</code></td></tr>
+    <tr><td>West Tennessee</td><td>About 110 km from <code>K4SPB-MEMPHIS-SUPERNODE</code>. That supernode has no local node. Add one cabled local node there, or tunnel to Chattanooga until it exists.</td></tr>
+    <tr><td>Montgomery to <code>W4KIB</code></td><td>about 258 km</td></tr>
+    <tr><td>Warner Robins to <code>W4KIB</code></td><td>about 156 km</td></tr>
+    <tr><td>Chattanooga</td><td>Farther from both Montgomery and Warner Robins than <code>W4KIB</code></td></tr>
+    <tr><td>Atlanta island after the move</td><td>3 nodes today, about 22 after this group moves</td></tr>
+  </tbody>
+</table>
 
 Groups that are far from every supernode a station can use, and still too small to host:
 
-| Place | Nodes | km to a landable supernode | What to do now |
-| --- | --- | --- | --- |
-| Costa Rica | 3 | 1,942 (`N4SER-WCF-SUPERNODE`) | Drop the Oklahoma tunnel. Host only after the group grows. |
-| Norway, `LA9KY` | 3 | 1,717 (`G7UOD-ENG-SUPERNODE`) | They are on the Ohio island. Leave Ohio. Host only after the group grows. |
-| Australia, four cities | 4 | 2,200 or more (New Zealand) | Perth, Adelaide, Brisbane, and Melbourne are one station each. `KN6PLV-supernode-syd` has no local node. Add one landing node in Sydney before any city supernode. |
-| Indonesia, `YB4HQ` | 1 | 4,099 | On the Bay Area island today. Drop that tunnel. |
-| Northern British Columbia, `VE7SST` | 3 | 744 (`VE6VH-Supernode-YYC`) | Join Calgary. |
-| Newfoundland, `VO1BIL` | 1 | 835 (Dartmouth) | Watch. |
-| Gaziantep | 1 | 501 (`TA2TME-Ankara-Supernode`) | Join Ankara. |
+<table>
+  <thead>
+    <tr><th>Place</th><th>Nodes</th><th>km to a landable supernode</th><th>What to do now</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Costa Rica</td><td>3</td><td>1,942 (<code>N4SER-WCF-SUPERNODE</code>)</td><td>Drop the Oklahoma tunnel. Host only after the group grows.</td></tr>
+    <tr><td>Norway, <code>LA9KY</code></td><td>3</td><td>1,717 (<code>G7UOD-ENG-SUPERNODE</code>)</td><td>They are on the Ohio island. Leave Ohio. Host only after the group grows.</td></tr>
+    <tr><td>Australia, four cities</td><td>4</td><td>2,200 or more (New Zealand)</td><td>Perth, Adelaide, Brisbane, and Melbourne are one station each. <code>KN6PLV-supernode-syd</code> has no local node. Add one landing node in Sydney before any city supernode.</td></tr>
+    <tr><td>Indonesia, <code>YB4HQ</code></td><td>1</td><td>4,099</td><td>On the Bay Area island today. Drop that tunnel.</td></tr>
+    <tr><td>Northern British Columbia, <code>VE7SST</code></td><td>3</td><td>744 (<code>VE6VH-Supernode-YYC</code>)</td><td>Join Calgary.</td></tr>
+    <tr><td>Newfoundland, <code>VO1BIL</code></td><td>1</td><td>835 (Dartmouth)</td><td>Watch.</td></tr>
+    <tr><td>Gaziantep</td><td>1</td><td>501 (<code>TA2TME-Ankara-Supernode</code>)</td><td>Join Ankara.</td></tr>
+  </tbody>
+</table>
 
-| New England item | Value |
-| --- | --- |
-| Supernodes on the island | 1, `AB1OC-NE-SUPERNODE` |
-| Nodes | 153 |
-| Supernode peers | 17, the most on the network |
-| A second New England supernode | A spare path to the same island. It does not shrink the table. |
-| What does shrink the table | Moving the Florida and Virginia stations off New England |
-| Before adding the spare | Cut the peer count toward two to four |
+<table>
+  <thead>
+    <tr><th>New England item</th><th>Value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Supernodes on the island</td><td>1, <code>AB1OC-NE-SUPERNODE</code></td></tr>
+    <tr><td>Nodes</td><td>153</td></tr>
+    <tr><td>Supernode peers</td><td>17, the most on the network</td></tr>
+    <tr><td>A second New England supernode</td><td>A spare path to the same island. It does not shrink the table.</td></tr>
+    <tr><td>What does shrink the table</td><td>Moving the Florida and Virginia stations off New England</td></tr>
+    <tr><td>Before adding the spare</td><td>Cut the peer count toward two to four</td></tr>
+  </tbody>
+</table>
 
-| Supernode | Peers | Note |
-| --- | --- | --- |
-| `AB1OC-NE-SUPERNODE` | 17 | Only supernode on an island of 153 |
-| `KD4WLE-CFL-SUPERNODE` | 13 | Central Florida already shares an island with other supernodes |
-| `N3FUD-HBGPA-SN` | 11 | One of four supernodes on the Ohio island |
-| `K1VL-SHREWSBURYVT-SUPERNODE` | 11 | Peers into New England, which already has `AB1OC` |
-| `KE8BII-SJC-SUPERNODE` | 10 | Bay Area already has three supernodes on one island |
-| `G7UOD-ENG-SUPERNODE` | 10 | England already shares an island with other supernodes |
-| `KN6PLV-supernode-sjc` | 9 | No local node. Transit PoP. |
-| `HB9BLA-BASEL-SUPERNODE` | 9 | Switzerland already has two supernodes on an island of 148 |
+<table>
+  <thead>
+    <tr><th>Supernode</th><th>Peers</th><th>Note</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>AB1OC-NE-SUPERNODE</code></td><td>17</td><td>Only supernode on an island of 153</td></tr>
+    <tr><td><code>KD4WLE-CFL-SUPERNODE</code></td><td>13</td><td>Central Florida already shares an island with other supernodes</td></tr>
+    <tr><td><code>N3FUD-HBGPA-SN</code></td><td>11</td><td>One of four supernodes on the Ohio island</td></tr>
+    <tr><td><code>K1VL-SHREWSBURYVT-SUPERNODE</code></td><td>11</td><td>Peers into New England, which already has <code>AB1OC</code></td></tr>
+    <tr><td><code>KE8BII-SJC-SUPERNODE</code></td><td>10</td><td>Bay Area already has three supernodes on one island</td></tr>
+    <tr><td><code>G7UOD-ENG-SUPERNODE</code></td><td>10</td><td>England already shares an island with other supernodes</td></tr>
+    <tr><td><code>KN6PLV-supernode-sjc</code></td><td>9</td><td>No local node. Transit PoP.</td></tr>
+    <tr><td><code>HB9BLA-BASEL-SUPERNODE</code></td><td>9</td><td>Switzerland already has two supernodes on an island of 148</td></tr>
+  </tbody>
+</table>
 
-| Peer fact | Value |
-| --- | --- |
-| Past four peers | Each extra peer adds traffic and does not shrink a local table |
-| Islands that already have more than one supernode | Central Florida, Ohio, the Bay Area, England, Switzerland |
-| Transit supernodes with no local node | 24, including the KN6PLV sites in Atlanta, Miami, Dallas, and Sydney |
+<table>
+  <thead>
+    <tr><th>Peer fact</th><th>Value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Past four peers</td><td>Each extra peer adds traffic and does not shrink a local table</td></tr>
+    <tr><td>Islands that already have more than one supernode</td><td>Central Florida, Ohio, the Bay Area, England, Switzerland</td></tr>
+    <tr><td>Transit supernodes with no local node</td><td>24, including the KN6PLV sites in Atlanta, Miami, Dallas, and Sydney</td></tr>
+  </tbody>
+</table>
 
 ## Robust and resilient
 
-| Word | Meaning |
-| --- | --- |
-| Robust | Each link stays up |
-| Resilient | The island still works after a link fails |
+<table>
+  <thead>
+    <tr><th>Word</th><th>Meaning</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Robust</td><td>Each link stays up</td></tr>
+    <tr><td>Resilient</td><td>The island still works after a link fails</td></tr>
+  </tbody>
+</table>
 
 Most Montgomery paths have no line of sight, so the tunnels are the mesh.
 
-| Robust practice | Setting |
-| --- | --- |
-| `KK4IB` role | Tunnel server. Not a camera, phone, or chat host. |
-| Server uplink | Ethernet to its router. Reserved address. Permanent UDP forward. |
-| Power | UPS on the server |
-| Link Quality Manager | On |
-| A radio path that does exist | About 15 dB signal-to-noise or better |
-| Radios that share a house | Cabled |
-| A second supernode island beside the one already in use | Do not add one. That merges the routing tables. |
+<table>
+  <thead>
+    <tr><th>Robust practice</th><th>Setting</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>KK4IB</code> role</td><td>Tunnel server. Not a camera, phone, or chat host.</td></tr>
+    <tr><td>Server uplink</td><td>Ethernet to its router. Reserved address. Permanent UDP forward.</td></tr>
+    <tr><td>Power</td><td>UPS on the server</td></tr>
+    <tr><td>Link Quality Manager</td><td>On</td></tr>
+    <tr><td>A radio path that does exist</td><td>About 15 dB signal-to-noise or better</td></tr>
+    <tr><td>Radios that share a house</td><td>Cabled</td></tr>
+    <tr><td>A second supernode island beside the one already in use</td><td>Do not add one. That merges the routing tables.</td></tr>
+  </tbody>
+</table>
 
-| Resilient practice | Setting |
-| --- | --- |
-| Second server | An ordinary hAP ac2 or ac3, at another address, on a different Internet provider, with a UPS |
-| Between the servers | One tunnel |
-| Each station | Preferred tunnel to `KK4IB`. Higher-weight backup tunnel to the second server. |
-| Second server's island path | One higher-weight tunnel to a different node on the same island. Stations do not tunnel onward themselves. |
+<table>
+  <thead>
+    <tr><th>Resilient practice</th><th>Setting</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Second server</td><td>An ordinary hAP ac2 or ac3, at another address, on a different Internet provider, with a UPS</td></tr>
+    <tr><td>Between the servers</td><td>One tunnel</td></tr>
+    <tr><td>Each station</td><td>Preferred tunnel to <code>KK4IB</code>. Higher-weight backup tunnel to the second server.</td></tr>
+    <tr><td>Second server's island path</td><td>One higher-weight tunnel to a different node on the same island. Stations do not tunnel onward themselves.</td></tr>
+  </tbody>
+</table>
 
-| Failure | Covered |
-| --- | --- |
-| One house, or one provider | Yes |
-| Internet down across the city | No. Radio between sites would add that later. |
+<table>
+  <thead>
+    <tr><th>Failure</th><th>Covered</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>One house, or one provider</td><td>Yes</td></tr>
+    <tr><td>Internet down across the city</td><td>No. Radio between sites would add that later.</td></tr>
+  </tbody>
+</table>
