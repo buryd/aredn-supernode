@@ -1,8 +1,20 @@
-# AREDN Supernode
-
-Operating notes for an AREDN supernode and for growing a tunnel-based island when radio line of sight is scarce. The Montgomery, Alabama mesh is the worked example.
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AREDN Supernode</title>
+<style>
+body { font-family: Segoe UI, sans-serif; max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; color: #1a1a1a; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 1.25rem; }
+caption { text-align: left; font-weight: 650; font-size: 1.15rem; margin: 0 0 0.35rem; }
+th, td { border: 1px solid #888; padding: 0.4rem 0.6rem; vertical-align: top; text-align: left; }
+th { background: #ececec; }
+pre { margin: 0; white-space: pre-wrap; font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
 <table>
+  <caption>AREDN Supernode. Operating notes for an AREDN supernode and for growing a tunnel-based island when radio line of sight is scarce. The Montgomery, Alabama mesh is the worked example.</caption>
   <thead>
     <tr><th>Item</th><th>Value</th></tr>
   </thead>
@@ -12,10 +24,8 @@ Operating notes for an AREDN supernode and for growing a tunnel-based island whe
     <tr><td>Official setup guide</td><td><a href="https://docs.arednmesh.org/en/latest/arednHow-toGuides/supernodes.html">Configuring a Supernode</a></td></tr>
   </tbody>
 </table>
-
-## What a supernode is
-
 <table>
+  <caption>What a supernode is</caption>
   <thead>
     <tr><th>Property</th><th>Value</th></tr>
   </thead>
@@ -27,12 +37,8 @@ Operating notes for an AREDN supernode and for growing a tunnel-based island whe
     <tr><td>Local routing table</td><td>Stays on the island. Local nodes do not learn every node on every other island</td></tr>
   </tbody>
 </table>
-
-## When another supernode is warranted
-
-All three rows have to be true together.
-
 <table>
+  <caption>When another supernode is warranted. All three rows have to be true together.</caption>
   <thead>
     <tr><th>#</th><th>Condition</th></tr>
   </thead>
@@ -42,7 +48,6 @@ All three rows have to be true together.
     <tr><td>3</td><td>The group is large enough to be its own island, and the nearest existing gateway is far. A few distant nodes still tunnel to a neighbor. A few dozen nodes with no nearby island to join are the case for a new gateway.</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>Situation</th><th>What it means</th></tr>
@@ -52,7 +57,6 @@ All three rows have to be true together.
     <tr><td>A state line, the Cloud Mesh button, or a wish to reach another mesh</td><td>Not a reason to host one.</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>Measure on 28 Nov 2026</th><th>Value</th></tr>
@@ -68,10 +72,8 @@ All three rows have to be true together.
     <tr><td>Alabama supernode</td><td>Not warranted. See <a href="#where-a-new-supernode-should-go">Where a new supernode should go</a>.</td></tr>
   </tbody>
 </table>
-
-## Requirements
-
 <table>
+  <caption>Requirements</caption>
   <thead>
     <tr><th>Site item</th><th>Target</th></tr>
   </thead>
@@ -82,7 +84,6 @@ All three rows have to be true together.
     <tr><td>Acceptable start</td><td>A home connection and a UPS.</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>Hardware</th><th>Use</th></tr>
@@ -92,7 +93,6 @@ All three rows have to be true together.
     <tr><td>hAP ac lite</td><td>No. Not enough memory.</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>Node setting</th><th>Value</th></tr>
@@ -109,16 +109,14 @@ All three rows have to be true together.
     <tr><td>44Net</td><td><code>44.0.0.0/9</code> and <code>44.128.0.0/10</code> are routed unless disabled</td></tr>
   </tbody>
 </table>
-
-Enable the supernode after the name, disabled radios, and WAN address are committed and the node has rebooted:
-
-```
-uci -c /etc/config.mesh set aredn.@supernode[0].enable=1
+<table>
+  <caption>Command</caption>
+  <thead><tr><th>Run on the node</th></tr></thead>
+  <tbody><tr><td><pre>uci -c /etc/config.mesh set aredn.@supernode[0].enable=1
 uci -c /etc/config.mesh commit aredn
 /usr/local/bin/node-setup
-reboot
-```
-
+reboot</pre></td></tr></tbody>
+</table>
 <table>
   <thead>
     <tr><th>Check</th><th>Expected</th></tr>
@@ -127,21 +125,16 @@ reboot
     <tr><td><code>cat /etc/config/aredn</code></td><td>A <code>config supernode</code> block with <code>option enable '1'</code></td></tr>
   </tbody>
 </table>
-
-Disable 44Net only when that routing should stop:
-
-```
-uci -c /etc/config.mesh set aredn.@supernode[0].44net=0
+<table>
+  <caption>Command</caption>
+  <thead><tr><th>Run on the node</th></tr></thead>
+  <tbody><tr><td><pre>uci -c /etc/config.mesh set aredn.@supernode[0].44net=0
 uci -c /etc/config.mesh commit aredn
 /usr/local/bin/node-setup
-reboot
-```
-
-### Backup Internet and backup mesh
-
-A backup is a second path that stays up when the first fails.
-
+reboot</pre></td></tr></tbody>
+</table>
 <table>
+  <caption>Backup Internet and backup mesh. A backup is a second path that stays up when the first fails.</caption>
   <thead>
     <tr><th>Path</th><th>What counts</th><th>What does not count</th></tr>
   </thead>
@@ -151,10 +144,8 @@ A backup is a second path that stays up when the first fails.
     <tr><td>Power</td><td>A UPS for short outages. A generator or a battery bank for longer ones.</td><td>The utility feed alone.</td></tr>
   </tbody>
 </table>
-
-## How a standard node reaches a supernode
-
 <table>
+  <caption>How a standard node reaches a supernode</caption>
   <thead>
     <tr><th>Question</th><th>Answer</th></tr>
   </thead>
@@ -167,7 +158,6 @@ A backup is a second path that stays up when the first fails.
     <tr><td>Before tunneling a station into Montgomery</td><td>Search the node on the <a href="https://worldmap.arednmesh.org/">AREDN world map</a>. If it is listed, or if its Cloud Mesh button opens a supernode, leave it on that island.</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>What you see</th><th>What it means</th></tr>
@@ -178,10 +168,8 @@ A backup is a second path that stays up when the first fails.
     <tr><td>A name on the page and no such neighbor</td><td>Not a direct link, and not that supernode's local island</td></tr>
   </tbody>
 </table>
-
-## Where Montgomery stations tunnel
-
 <table>
+  <caption>Where Montgomery stations tunnel</caption>
   <thead>
     <tr><th>Role</th><th>Node</th></tr>
   </thead>
@@ -191,10 +179,8 @@ A backup is a second path that stays up when the first fails.
     <tr><td>Where a station does not tunnel</td><td>A supernode</td></tr>
   </tbody>
 </table>
-
-## Which supernode island
-
 <table>
+  <caption>Which supernode island</caption>
   <thead>
     <tr><th>Station</th><th>Place</th></tr>
   </thead>
@@ -206,7 +192,6 @@ A backup is a second path that stays up when the first fails.
     <tr><td><code>AF4H-AREDN-SIMBA3</code></td><td>Virtual machine pinned in downtown Atlanta</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>Island</th><th>Nodes</th><th>Supernodes and landing nodes</th><th>Montgomery relation</th></tr>
@@ -217,7 +202,6 @@ A backup is a second path that stays up when the first fails.
     <tr><td><code>KN6PLV-supernode-atl</code></td><td>transit</td><td>No local node</td><td>Closer on the map. A station cannot tunnel to it.</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>Cutover item</th><th>Value</th></tr>
@@ -231,7 +215,6 @@ A backup is a second path that stays up when the first fails.
     <tr><td>Both tunnels up at once</td><td>Middle Georgia bridges the islands and the Ohio table lands on <code>W4KIB</code>'s local stations. A higher tunnel weight does not stop that. The link still exchanges routes.</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>Step</th><th>Action</th><th>Done when</th></tr>
@@ -243,7 +226,6 @@ A backup is a second path that stays up when the first fails.
     <tr><td>4</td><td>Open Mesh Status</td><td>Count about 22, and Cloud Mesh opens <code>W4KIB</code>. A count still near 120 means an Ohio tunnel is still up.</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>During the gap</th><th>What stays up</th><th>What drops</th></tr>
@@ -253,7 +235,6 @@ A backup is a second path that stays up when the first fails.
     <tr><td><code>AF4H</code> tunnel to <code>nc8q</code></td><td>Carroll County stays on its own tunnel</td><td>Does not pin <code>KC4JIR</code> to Ohio, and does not move Carroll County onto Atlanta</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>From Warner Robins</th><th>Distance</th></tr>
@@ -263,7 +244,6 @@ A backup is a second path that stays up when the first fails.
     <tr><td>Ohio supernode</td><td>about 790 km</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>After the move</th><th>Effect</th></tr>
@@ -274,12 +254,8 @@ A backup is a second path that stays up when the first fails.
     <tr><td>Warner Robins to Montgomery file transfer</td><td>Unchanged. Limited by the two Internet connections.</td></tr>
   </tbody>
 </table>
-
-## Where a new supernode should go
-
-Survey of the 28 Nov 2026, 12:05 UTC world map. An island is one routing domain: every node still connected after supernode-to-supernode links are ignored. A tunnel between ordinary nodes merges those nodes into the same island.
-
 <table>
+  <caption id="where-a-new-supernode-should-go">Where a new supernode should go. Survey of the 28 Nov 2026, 12:05 UTC world map. An island is one routing domain: every node still connected after supernode-to-supernode links are ignored. A tunnel between ordinary nodes merges those nodes into the same island.</caption>
   <thead>
     <tr><th>Finding</th><th>Detail</th></tr>
   </thead>
@@ -293,7 +269,6 @@ Survey of the 28 Nov 2026, 12:05 UTC world map. An island is one routing domain:
     <tr><td>Distance column below</td><td>Kilometers to the nearest supernode that has a local node</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>Island</th><th>Nodes</th><th>Supernodes already on it</th></tr>
@@ -309,7 +284,6 @@ Survey of the 28 Nov 2026, 12:05 UTC world map. An island is one routing domain:
     <tr><td>Vancouver Island</td><td>81</td><td>1</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>Group</th><th>Nodes</th><th>On this island now</th><th>Land on</th><th>km</th></tr>
@@ -329,7 +303,6 @@ Survey of the 28 Nov 2026, 12:05 UTC world map. An island is one routing domain:
     <tr><td>Scotland</td><td>4</td><td>England and Turkey (51)</td><td>Ireland, <code>EI4FNB-IRL-SUPERNODE</code></td><td>382</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>Place</th><th>Fact</th></tr>
@@ -343,10 +316,8 @@ Survey of the 28 Nov 2026, 12:05 UTC world map. An island is one routing domain:
     <tr><td>Atlanta island after the move</td><td>3 nodes today, about 22 after this group moves</td></tr>
   </tbody>
 </table>
-
-Groups that are far from every supernode a station can use, and still too small to host:
-
 <table>
+  <caption>Groups that are far from every supernode a station can use, and still too small to host:</caption>
   <thead>
     <tr><th>Place</th><th>Nodes</th><th>km to a landable supernode</th><th>What to do now</th></tr>
   </thead>
@@ -360,7 +331,6 @@ Groups that are far from every supernode a station can use, and still too small 
     <tr><td>Gaziantep</td><td>1</td><td>501 (<code>TA2TME-Ankara-Supernode</code>)</td><td>Join Ankara.</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>New England item</th><th>Value</th></tr>
@@ -374,7 +344,6 @@ Groups that are far from every supernode a station can use, and still too small 
     <tr><td>Before adding the spare</td><td>Cut the peer count toward two to four</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>Supernode</th><th>Peers</th><th>Note</th></tr>
@@ -390,7 +359,6 @@ Groups that are far from every supernode a station can use, and still too small 
     <tr><td><code>HB9BLA-BASEL-SUPERNODE</code></td><td>9</td><td>Switzerland already has two supernodes on an island of 148</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>Peer fact</th><th>Value</th></tr>
@@ -401,10 +369,8 @@ Groups that are far from every supernode a station can use, and still too small 
     <tr><td>Transit supernodes with no local node</td><td>24, including the KN6PLV sites in Atlanta, Miami, Dallas, and Sydney</td></tr>
   </tbody>
 </table>
-
-## Robust and resilient
-
 <table>
+  <caption>Robust and resilient</caption>
   <thead>
     <tr><th>Word</th><th>Meaning</th></tr>
   </thead>
@@ -413,10 +379,8 @@ Groups that are far from every supernode a station can use, and still too small 
     <tr><td>Resilient</td><td>The island still works after a link fails</td></tr>
   </tbody>
 </table>
-
-Most Montgomery paths have no line of sight, so the tunnels are the mesh.
-
 <table>
+  <caption>Most Montgomery paths have no line of sight, so the tunnels are the mesh.</caption>
   <thead>
     <tr><th>Robust practice</th><th>Setting</th></tr>
   </thead>
@@ -430,7 +394,6 @@ Most Montgomery paths have no line of sight, so the tunnels are the mesh.
     <tr><td>A second supernode island beside the one already in use</td><td>Do not add one. That merges the routing tables.</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>Resilient practice</th><th>Setting</th></tr>
@@ -442,7 +405,6 @@ Most Montgomery paths have no line of sight, so the tunnels are the mesh.
     <tr><td>Second server's island path</td><td>One higher-weight tunnel to a different node on the same island. Stations do not tunnel onward themselves.</td></tr>
   </tbody>
 </table>
-
 <table>
   <thead>
     <tr><th>Failure</th><th>Covered</th></tr>
@@ -452,3 +414,5 @@ Most Montgomery paths have no line of sight, so the tunnels are the mesh.
     <tr><td>Internet down across the city</td><td>No. Radio between sites would add that later.</td></tr>
   </tbody>
 </table>
+</body>
+</html>
